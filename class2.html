@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Class Inheritance Example</title>
+</head>
+
+<body>
+
+<h2>Open Console to See Output (Right Click → Inspect → Console)</h2>
+
+<script>
+// ================= BASE CLASS =================
+class BaseClass {
+    constructor(name, age, score) {
+        this.name = name;
+        this.age = age;
+        this.score = score;
+    }
+
+    showName() {
+        return this.name;
+    }
+
+    showAge() {
+        return this.age;
+    }
+
+    showScore() {
+        return this.score;
+    }
+}
+
+// ================= DERIVED CLASS =================
+class DerivedClass extends BaseClass {
+
+    // STATIC METHOD
+    static displaySortedMethods(obj) {
+
+        // Get all methods from prototype
+        let methods = Object.getOwnPropertyNames(Object.getPrototypeOf(obj))
+            .filter(m => typeof obj[m] === "function" && m.startsWith("show"));
+
+        // Sort methods in ascending order
+        methods.sort();
+
+        console.log("📌 Displaying properties in ascending order:\n");
+
+        // Call each method
+        for (let method of methods) {
+            console.log(method + " → " + obj[method]());
+        }
+    }
+}
+
+// ================= CREATE OBJECT =================
+let student = new DerivedClass("Alice", 21, 88);
+
+// ================= CALL STATIC METHOD =================
+DerivedClass.displaySortedMethods(student);
+
+</script>
+
+</body>
+</html>
